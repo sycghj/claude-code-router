@@ -207,6 +207,7 @@ export const run = async (args: string[] = []) => {
       spawn("ccr", ["restart"], {
         detached: true,
         stdio: "ignore",
+        shell: process.platform === "win32",
       }).unref();
     }, 100);
 
